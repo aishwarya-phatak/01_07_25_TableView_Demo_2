@@ -40,6 +40,7 @@ class ViewController: UIViewController {
     }
 }
 
+//MARK : View Controller conforms to UITableViewDataSource
 extension ViewController : UITableViewDataSource{
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -56,8 +57,16 @@ extension ViewController : UITableViewDataSource{
     }
 }
 
+
+//MARK : View Controller conforms to UITableViewDelegate
 extension ViewController : UITableViewDelegate{
     func tableView(_ tableView: UITableView, heightForRowAt indexPath: IndexPath) -> CGFloat {
         return 95.0
+    }
+    
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        let secondViewController = self.storyboard?.instantiateViewController(withIdentifier: "SecondViewController") as! SecondViewController
+        secondViewController.productContainer = products[indexPath.row]
+        self.navigationController?.pushViewController(secondViewController, animated: true)
     }
 }
